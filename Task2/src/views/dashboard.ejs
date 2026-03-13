@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operator Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1; --bg: #0f172a; --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc; --text-muted: #94a3b8; --border: rgba(255,255,255,0.1);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--text-main);
+            min-height: 100vh; margin: 0; padding: 40px 20px; box-sizing: border-box;
+            background-image: radial-gradient(circle at top left, rgba(99, 102, 241, 0.15), transparent 400px);
+        }
+
+        .container { max-width: 900px; margin: 0 auto; }
+        
+        .header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .header-flex h1 { font-size: 2rem; margin: 0; background: linear-gradient(to right, #818cf8, #c084fc); -webkit-background-clip: text; color: transparent; }
+        .back-link { color: var(--primary); text-decoration: none; font-weight: 500; padding: 10px 16px; background: rgba(99, 102, 241, 0.1); border-radius: 8px; transition: all 0.3s; }
+        .back-link:hover { background: rgba(99, 102, 241, 0.2); }
+
+        .dashboard-stats {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px;
+            padding: 24px; text-align: center;
+        }
+        .stat-value { font-size: 2.5rem; font-weight: 700; color: #f8fafc; margin-bottom: 5px; }
+        .stat-label { color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        .table-container {
+            background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px;
+            overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+            overflow-x: auto;
+        }
+
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        
+        th { background: rgba(15, 23, 42, 0.8); color: var(--text-muted); font-weight: 600; padding: 16px 20px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--border); }
+        td { padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.95rem; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background: rgba(255,255,255,0.02); }
+
+        .pill { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+        .pill.eng { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+        .pill.des { background: rgba(236, 72, 153, 0.2); color: #f472b6; }
+        .pill.mkt { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+        .pill.sal { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+        .pill.hr { background: rgba(168, 85, 247, 0.2); color: #c084fc; }
+
+        .empty-state { padding: 60px 20px; text-align: center; color: var(--text-muted); }
+        .empty-icon { font-size: 3rem; margin-bottom: 10px; opacity: 0.5; }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-flex">
+            <h1>Application Dashboard</h1>
+            <a href="/" class="back-link">&larr; New Application</a>
+        </div>
+
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <div class="stat-value"><%= submissions.length %></div>
+                <div class="stat-label">Total Submissions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value"><%= submissions.filter(s => new Date(s.timestamp).toDateString() === new Date().toDateString()).length %></div>
+                <div class="stat-label">Submissions Today</div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <% if (submissions.length > 0) { %>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>DateTime</th>
+                            <th>Applicant Name</th>
+                            <th>Contact</th>
+                            <th>Target Role</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% submissions.forEach(function(sub) { 
+                            // Determine pill color slightly based on text
+                            let pClass = 'eng';
+                            if(sub.department === 'Design') pClass = 'des';
+                            if(sub.department === 'Marketing') pClass = 'mkt';
+                            if(sub.department === 'Sales') pClass = 'sal';
+                            if(sub.department === 'HR') pClass = 'hr';
+                        %>
+                            <tr>
+                                <td style="color: #94a3b8; font-size: 0.85rem;">
+                                    <%= new Date(sub.timestamp).toLocaleString() %>
+                                </td>
+                                <td>
+                                    <strong><%= sub.fullName %></strong><br>
+                                    <span style="font-size: 0.8rem; color: #cbd5e1;"><%= sub.gender %> · Born <%= sub.dob %></span>
+                                </td>
+                                <td>
+                                    <a href="mailto:<%= sub.email %>" style="color: #818cf8; text-decoration: none;"><%= sub.email %></a><br>
+                                    <span style="font-size: 0.85rem; color: #cbd5e1;"><%= sub.phone %></span>
+                                </td>
+                                <td>
+                                    <span class="pill <%= pClass %>"><%= sub.department %></span>
+                                </td>
+                                <td>
+                                    <button style="padding: 6px 12px; background: transparent; border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 6px; cursor: pointer; font-size: 0.8rem;" onclick="alert('Submission ID: <%= sub.id %>\n\nNotes: <%= sub.additionalInfo %>')">
+                                        View Notes
+                                    </button>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            <% } else { %>
+                <div class="empty-state">
+                    <div class="empty-icon">📂</div>
+                    <h2>No Applications Yet</h2>
+                    <p>When users submit applications, their data will securely appear here in real-time.</p>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

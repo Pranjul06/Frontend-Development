@@ -1,0 +1,244 @@
+:root {
+    --bg-dark: #0f172a;
+    --card-bg: #1e293b;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    
+    --error: #ef4444;
+    --warning: #f59e0b;
+    --success: #10b981;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* ==================================
+ * NAVIGATION ROUTER LINKS
+ * ================================== */
+.navbar {
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-item {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-item:hover, .nav-item.active {
+    color: var(--text-main);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 6px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-primary:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* ==================================
+ * MAIN APP CONTAINER & VIEWS
+ * ================================== */
+#app {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.fade-in {
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* HOME VIEW */
+.hero {
+    text-align: center;
+    padding: 60px 0;
+}
+.hero-title { font-size: 2.5rem; margin-bottom: 20px; }
+.hero-subtitle { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 40px; }
+.feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.feature-card { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border); }
+.feature-card h3 { margin-bottom: 10px; color: var(--primary); }
+
+/* ==================================
+ * FORMS & VALIDATION (REGISTER VIEW)
+ * ================================== */
+.card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 40px;
+    max-width: 500px;
+    margin: 0 auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.card-header { margin-bottom: 30px; text-align: center; }
+.card-header h2 { margin-bottom: 5px; }
+.card-header p { color: var(--text-muted); font-size: 0.95rem; }
+
+.form-group { margin-bottom: 20px; }
+.mt-4 { margin-top: 1.5rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-1 { margin-top: 0.25rem; }
+.w-100 { width: 100%; }
+
+label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+}
+
+input[type="text"], input[type="email"], input[type="password"], input[type="url"], input[type="number"], select {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* Form Error States */
+.error-msg {
+    display: none; /* Setup dynamically in JS */
+    color: var(--error);
+    font-size: 0.85rem;
+    margin-top: 6px;
+}
+
+/* ==================================
+ * PASSWORD STRENGTH METER (Task 4 Core)
+ * ================================== */
+.strength-meter-container {
+    width: 100%;
+    height: 6px;
+    background-color: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.strength-meter-bar {
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.strength-meter-bar.weak { background-color: var(--error); }
+.strength-meter-bar.medium { background-color: var(--warning); }
+.strength-meter-bar.strong { background-color: var(--success); }
+
+.strength-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.password-requirements {
+    background: rgba(0,0,0,0.2);
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.req-item {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    transition: color 0.2s;
+}
+.req-item:last-child { margin-bottom: 0; }
+
+.req-item .icon {
+    display: inline-block;
+    width: 20px;
+    font-weight: bold;
+    color: var(--error);
+}
+
+.req-item.met { color: var(--success); }
+.req-item.met .icon { color: var(--success); }
+
+/* ==================================
+ * DYNAMIC DOM CONTAINER
+ * ================================== */
+.dynamic-container {
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    margin-top: 20px;
+}
+.dynamic-container:empty {
+    display: none;
+}

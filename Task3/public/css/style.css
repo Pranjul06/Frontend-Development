@@ -1,0 +1,323 @@
+/* 
+ * ==============================================================
+ * Task 3: Advanced Custom CSS Stylesheet
+ * Integrates with Bootstrap 5 to provide premium SaaS aesthetics.
+ * ==============================================================
+ */
+
+:root {
+  --bg-color: #0d1117;
+  --text-primary: #f0f6fc;
+  --text-secondary: #8b949e;
+  --accent-color: #58a6ff;
+  --card-bg: rgba(22, 27, 34, 0.7);
+  --border-color: rgba(255, 255, 255, 0.1);
+
+  /* Gradient mapping */
+  --gradient-1: #818cf8;
+  --gradient-2: #c084fc;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  overflow-x: hidden;
+}
+
+/* ==============================================================
+ * 1. NAVBAR (Glassmorphism & Transition)
+ * ============================================================== */
+.custom-nav {
+  padding: 20px 0;
+  backdrop-filter: blur(0px);
+  background: transparent;
+}
+
+/* Class added by JS on scroll */
+.custom-nav.scrolled {
+  padding: 12px 0;
+  background: rgba(13, 17, 23, 0.85); /* Semi-transparent dark */
+  backdrop-filter: blur(12px); /* Glassmorphism effect */
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+.custom-nav .nav-link {
+  color: var(--text-primary);
+  position: relative;
+  padding: 8px 16px;
+}
+
+.custom-nav .nav-link:hover,
+.custom-nav .nav-link.active {
+  color: white;
+}
+
+/* Animated Underline on Hover */
+.custom-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: 0;
+  left: 16px;
+  background-color: var(--accent-color);
+  transition: width 0.3s ease;
+}
+
+.custom-nav .nav-link:hover::after,
+.custom-nav .nav-link.active::after {
+  width: calc(100% - 32px);
+}
+
+/* ==============================================================
+ * 2. HERO SECTION & ADVANCED ANIMATIONS
+ * ============================================================== */
+.hero-section {
+  min-height: 100vh;
+  padding-top: 80px;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Custom Animated Glow Button */
+.btn-glow {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-glow::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #ff00cc, #3333ff, #ff00cc, #3333ff);
+  z-index: -1;
+  border-radius: 50rem;
+  background-size: 400%;
+  animation: glowing 20s linear infinite;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.btn-glow:hover::before {
+  opacity: 1;
+}
+
+@keyframes glowing {
+  0% {
+    background-position: 0 0;
+  }
+  50% {
+    background-position: 400% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+/* Floating Image Animation */
+.floating-anim {
+  animation: floating 6s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.bg-glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+}
+
+/* Intro Fade Keyframes */
+.animate-fade-in-up {
+  animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in-right {
+  animation: fadeInRight 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.2s;
+  opacity: 0; /* Starts hidden */
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Abstract Background Blobs */
+.blob {
+  position: absolute;
+  filter: blur(90px);
+  z-index: 0;
+  opacity: 0.5;
+  border-radius: 50%;
+  animation: spin 20s linear infinite;
+}
+
+.blob-1 {
+  top: -10%;
+  right: -5%;
+  width: 600px;
+  height: 600px;
+  background: rgba(129, 140, 248, 0.4);
+}
+
+.blob-2 {
+  bottom: -20%;
+  left: -10%;
+  width: 500px;
+  height: 500px;
+  background: rgba(192, 132, 252, 0.3);
+  animation-direction: reverse;
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==============================================================
+ * 3. FEATURES SECTION (Hover Transitions)
+ * ============================================================== */
+.transition-all {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.feature-card {
+  background: var(--card-bg);
+}
+
+.hover-translate-y:hover {
+  transform: translateY(-10px);
+  background: rgba(30, 35, 45, 0.8);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.bg-gradient-dark {
+  background: linear-gradient(
+    145deg,
+    rgba(30, 41, 59, 0.7),
+    rgba(15, 23, 42, 0.9)
+  );
+}
+
+/* ==============================================================
+ * 4. PRICING SECTION
+ * ============================================================== */
+.pricing-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color) !important;
+}
+
+.pricing-card:hover {
+  transform: scale(1.02);
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.popular-plan {
+  background: linear-gradient(
+    180deg,
+    rgba(30, 41, 59, 0.9),
+    rgba(13, 17, 23, 1)
+  );
+  border: 1px solid var(--accent-color) !important;
+  transform: scale(1.05); /* Make it naturally pop out */
+}
+
+.popular-plan:hover {
+  transform: scale(1.08); /* Enhance the pop out effect */
+  box-shadow: 0 0 40px rgba(88, 166, 255, 0.2) !important;
+}
+
+.letter-spacing-1 {
+  letter-spacing: 1.5px;
+}
+
+/* ==============================================================
+ * 5. UTILITIES / MISC
+ * ============================================================== */
+.footer-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: var(--text-primary);
+}
+
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  transition: all 0.3s;
+}
+
+.social-icon:hover {
+  background: var(--accent-color);
+  transform: translateY(-3px);
+}
+
+/* Focus states for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* Hide scrollbar for cleaner look but keep functionality */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
